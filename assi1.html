@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Programming- Assingment1</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="logo">
+            <h1>Barak Vallay Engineering College</h1>
+            <img src="logo.png" alt="logo" >
+        </div>
+        <div class="form-container">
+            <Form  method="post">
+                <h1>Form</h1>
+                <label for="f-name">Fisrt Name</label>
+                <input type="text" name="f-name" id="f-name" placeholder="Enter your first name" required>
+                <label for="l-name">Last Name</label>
+                <input type="text" name="l-name" id="l-name" placeholder="Enter your last name" required>
+                <label for="roll">Roll No</label>
+                <input type="number" name="roll" id="roll" placeholder="Enter your roll no" required>
+                <label for="dob">Date of birth</label>
+                <input type="date" name="dob" id="dob" required>
+                <div class="add">
+                    <div class="add-left">
+                        <label for="Add">Enter Your full Address</label>
+                    </div>
+                    <div class="add-right">
+                        <div>
+                            <label for="vill">vill</label>
+                            <input type="text" name="vill" id="vill" placeholder="Enter your village" required>
+                        </div>
+                        <div>
+                            <label for="po">PO</label>
+                            <input type="text" name="po" id="po" placeholder="Enter your post office" required>
+                        </div>
+                        <div>
+                            <label for="ps">PS</label>
+                            <input type="text" name="ps" id="ps" placeholder="Enter your police station" required>
+                        </div>
+                        <div>
+                            <label for="dist">Dist</label>
+                            <input type="text" name="dist" id="dist" placeholder="Enter your district" required>
+                        </div>
+                        <div>
+                            <label for="pin">PIN</label>
+                            <input type="number" name="pin" id="pin" placeholder="Enter your PIN code" required>
+                        </div>
+                        <div>
+                            <label for="dist">Select District</label>
+                            <select name="dist-select" id="dist-select">Select
+                                <option value="select" selected disabled="disabled">--Select--</option>
+                                <option value="Nagaon">Nagaon</option>
+                                <option value="Morigaon">Morigaon</option>
+                                <option value="Kamrup">Kamrup</option>
+                                <option value="Golaghat">Golaghat</option>
+                                <option value="Guwahati">Guwahati</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="buttons-container">
+                    <button type="reset">reset</button>
+                    <button type="submit">submit</button>
+                </div>
+            </Form>
+        </div>
+        <div id="result" style="margin-top: 30px;">
+        </div>
+    </div>
+  <div class="table">
+    <table class="st">
+        <tr>
+            <th>Name</th>
+            <th>Roll No</th>
+            <th>DOB</th>
+            <th>District</th>
+        </tr>
+        <tr>
+            <td>SYED AKHTER HUSSAIN</td>
+            <td>202350007013</td>
+            <td>13/02/2001</td>
+            <td>Nagaon</td>
+        </tr>
+        <tr>
+            <td>PARTHA PATIM KALITA</td>
+            <td>2023100039</td>
+            <td>07/07/2003</td>
+            <td>Kamrup</td>
+        </tr>
+        <tr>
+            <td>JINKU BORPATRA</td>
+            <td>202250007015</td>
+            <td>01/01/2003</td>
+            <td>Golaghat</td>
+        </tr>
+        <tr>
+            <td>NILOTPAL CHOUDHURY</td>
+            <td>202350007016</td>
+            <td>04/01/2005</td>
+            <td>Guwahati</td>
+        </tr>
+    </table>
+</div>
+</body>
+<script>
+  const form = document.querySelector('form');
+  const resultDiv = document.getElementById('result');
+
+  form.addEventListener('submit', function(event) {
+    event.preventDefault();
+    const fName = document.getElementById('f-name').value;
+    const lName = document.getElementById('l-name').value;
+    const roll = document.getElementById('roll').value;
+    const dob = document.getElementById('dob').value;
+    const vill = document.getElementById('vill').value;
+    const po = document.getElementById('po').value;
+    const ps = document.getElementById('ps').value;
+    const distText = document.getElementById('dist').value; 
+    const pin = document.getElementById('pin').value;
+    const distSelect = document.getElementById('dist-select').value; 
+    const fullName = fName + ' ' + lName;
+    resultDiv.innerHTML = `
+      <h2 style="color: green;">Successfully submitted!</h2>
+      <h3>Submitted Data:</h3>
+      <ul>
+        <li>First Name: ${fName}</li>
+        <li>Last Name: ${lName}</li>
+        <li>Full Name: ${fullName}</li>
+        <li>Roll No: ${roll}</li>
+        <li>Date of Birth: ${dob}</li>
+        <li>Village: ${vill}</li>
+        <li>Post Office: ${po}</li>
+        <li>Police Station: ${ps}</li>
+        <li>District : ${distText}</li>
+        <li>PIN Code : ${pin}</li>
+        <li>District : ${distSelect}</li>
+      </ul>
+    `;
+    form.reset();
+  });
+</script>
+</html>
