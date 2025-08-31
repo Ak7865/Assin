@@ -107,41 +107,5 @@
     </table>
 </div>
 </body>
-<script>
-  const form = document.querySelector('form');
-  const resultDiv = document.getElementById('result');
 
-  form.addEventListener('submit', function(event) {
-    event.preventDefault();
-    const fName = document.getElementById('f-name').value;
-    const lName = document.getElementById('l-name').value;
-    const roll = document.getElementById('roll').value;
-    const dob = document.getElementById('dob').value;
-    const vill = document.getElementById('vill').value;
-    const po = document.getElementById('po').value;
-    const ps = document.getElementById('ps').value;
-    const distText = document.getElementById('dist').value; 
-    const pin = document.getElementById('pin').value;
-    const distSelect = document.getElementById('dist-select').value; 
-    const fullName = fName + ' ' + lName;
-    resultDiv.innerHTML = `
-      <h2 style="color: green;">Successfully submitted!</h2>
-      <h3>Submitted Data:</h3>
-      <ul>
-        <li>First Name: ${fName}</li>
-        <li>Last Name: ${lName}</li>
-        <li>Full Name: ${fullName}</li>
-        <li>Roll No: ${roll}</li>
-        <li>Date of Birth: ${dob}</li>
-        <li>Village: ${vill}</li>
-        <li>Post Office: ${po}</li>
-        <li>Police Station: ${ps}</li>
-        <li>District : ${distText}</li>
-        <li>PIN Code : ${pin}</li>
-        <li>District : ${distSelect}</li>
-      </ul>
-    `;
-    form.reset();
-  });
-</script>
 </html>
